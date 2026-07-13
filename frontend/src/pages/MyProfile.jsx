@@ -19,7 +19,7 @@ const MyProfile = () => {
 
       formData.append('name', userData.name)
       formData.append('phone', userData.phone)
-      formData.append('address', JSON.stringify(userData.address))
+      formData.append('address', JSON.stringify(userData.address || { line1: '', line2: '' }))
       formData.append('gender', userData.gender)
       formData.append('dob', userData.dob)
 

@@ -103,7 +103,17 @@ const updateProfile = async (req, res) => {
             return res.json({ success: false, message: 'Missing required fields' })
         }
 
-        await userModel.findByIdAndUpdate(userId, {name, phone, address : JSON.parse(address),dob, gender})
+        let parsedAddress = {}
+        if (address) {
+            try {
+                parsedAddress = typeof address === 'string' ? JSON.parse(address) : address
+            } catch (parseError) {
+                console.log('Address parse error:', parseError.message)
+                return res.json({ success: false, message: 'Invalid address format' })
+            }
+        }
+
+        await userModel.findByIdAndUpdate(userId, { name, phone, address: parsedAddress, dob, gender })
 
         if (imageFile) {
             // Upload image to Cloudinary

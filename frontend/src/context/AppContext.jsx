@@ -28,7 +28,8 @@ const AppContextProvider = (props) => {
             }
         } catch (error) {
             console.log(error)
-            toast.error(error.message)            
+            const message = error.response?.data?.message || error.message
+            toast.error(message)            
         }
     }
 
@@ -47,7 +48,8 @@ const AppContextProvider = (props) => {
             }
         } catch (error) {
             console.log(error)
-            toast.error(error.message)
+            const message = error.response?.data?.message || error.message
+            toast.error(message)
         }
     }
 
